@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-22T11:32:17.482Z",
+  "updatedAt": "2026-12-24T10:21:57.451Z",
   "updates": [
+    {
+      "id": "discord-1585523819496480918",
+      "source": "discord",
+      "sourceId": "1585523819496480918",
+      "title": "🎄✨ **VeloCity News: Weihnachtsausgabe** ✨🎄",
+      "category": "Info",
+      "excerpt": "",
+      "content": "Während draussen die Lichter funkeln und ihr die Festtage geniesst, wird in **VeloCity** fleissig weitergearbeitet. 🔨\n\n**VeloCity steht nicht still!** Vieles ist bereits da: **Grundstücke, Jobs und die Farmwelt** stehen. Jetzt geht es darum, dass sich alles auch richtig gut spielt.\n\n**Daran arbeiten wir gerade:**\n🔍 **Prüfen:** Wir testen die Funktionen gründlich und beheben Fehler, bevor ihr darauf stösst.\n🧭 **Nutzerfreundlichkeit:** Alles soll verständlich und übersichtlich sein, damit ihr euch schnell zurechtfindet.\n⚖️ **Balance:** Einsatz soll sich lohnen und der Spielspass für alle fair bleiben.\n\nDiesen Feinschliff nehmen wir ernst, denn unsere Stadt soll nicht einfach nur online gehen, sie soll vom ersten Tag an Freude machen. ⚙️\n\n🚀 **Unser Ziel bleibt Anfang bis Mitte Januar.** Ein fixes Datum können wir noch nicht versprechen, aber wir halten euch hier auf dem Laufenden.\n\nLehnt euch zurück und feiert schön. **Währenddessen bauen wir weiter an eurem neuen Zuhause.** 🏙️\n\nFrohe Weihnachten wünscht euch\n**Euer VeloCity Team** 🎁",
+      "publishedAt": "2026-12-24T05:05:36.176000+00:00",
+      "image": "assets/img/news/discord-1585523819496480918-1585523819265789972.png",
+      "url": "https://discord.com/channels/@me/1566486495303434350/1585523819496480918"
+    },
     {
       "id": "discord-1573899995566833774",
       "source": "discord",
