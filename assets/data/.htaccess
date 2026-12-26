@@ -1,0 +1,6 @@
+# Die CorePoint-Startseite darf die oeffentlichen News lesen.
+<IfModule mod_headers.c>
+  <Files "updates.json">
+    Header set Access-Control-Allow-Origin "https://corepointgroup.net"
+  </Files>
+</IfModule>
