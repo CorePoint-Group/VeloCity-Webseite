@@ -9,19 +9,14 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: velocity-pages
+  group: velocity-news-sync
   cancel-in-progress: false
 
 jobs:
   sync-and-publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,16 +49,34 @@ jobs:
             git commit -m "chore: sync Discord news"
             git push
           fi
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload website artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - name: Deploy website
-        id: deployment
-        uses: actions/deploy-pages@v4
+      # Die Webseite liegt bei Hosttech (Plesk). Plesk holt den Stand aus diesem
+      # Repository, sobald seine Webhook-Adresse aufgerufen wird.
+      # Die Adresse ist geheim und steht nur im Actions-Secret PLESK_WEBHOOK_URL.
+      - name: Hosttech aktualisieren
+        env:
+          PLESK_WEBHOOK_URL: ${{ secrets.PLESK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$PLESK_WEBHOOK_URL" ]; then
+            echo "::warning::Secret PLESK_WEBHOOK_URL fehlt. Hosttech wird nicht automatisch aktualisiert."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 --retry 3 --retry-all-errors \
+            -X POST "$PLESK_WEBHOOK_URL" > /dev/null
 
-# REQUIRED setup in repository Settings > Pages:
-# Set Build and deployment > Source to "GitHub Actions".
-# Existing static HTML/CSS/JS pages continue to work without a build step.
+      # Schlägt fehl (GitHub meldet das per E-Mail), wenn die Live-Seite
+      # nicht denselben News-Stand hat wie das Repository.
+      - name: Live-Stand prüfen
+        env:
+          LIVE_URL: https://velocity.corepointgroup.net/assets/data/updates.json
+        run: |
+          expected=$(jq -r .updatedAt assets/data/updates.json)
+          for attempt in 1 2 3 4 5 6; do
+            live=$(curl --fail --silent --max-time 20 "$LIVE_URL?t=$(date +%s)" | jq -r .updatedAt) || live="nicht erreichbar"
+            if [ "$live" = "$expected" ]; then
+              echo "Live-Seite ist aktuell ($live)."
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::Live-Seite ist veraltet. Repository: $expected, Webseite: $live"
+          exit 1
