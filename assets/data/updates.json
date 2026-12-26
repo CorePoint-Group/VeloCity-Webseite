@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T20:54:33.863Z",
+  "updatedAt": "2026-12-26T21:30:09.382Z",
   "updates": [
+    {
+      "id": "discord-1586496305587294289",
+      "source": "discord",
+      "sourceId": "1586496305587294289",
+      "title": "Wir sind jetzt Online",
+      "category": "Wartung",
+      "excerpt": "",
+      "content": "## Formatierungstest\n\n**Fett**, *kursiv* und `kurzer Code`.\n\n- Erster Listenpunkt\n- Zweiter Listenpunkt\n\n1. Erster Schritt\n2. Zweiter Schritt\n\n> Hervorgehobener Hinweis\n\n[Zur Webseite](https://velocity.corepointgroup.net)",
+      "publishedAt": "2026-12-26T21:29:54.928000+00:00",
+      "image": "assets/img/news/discord-1586496305587294289-1586496304551436358.png",
+      "url": "https://discord.com/channels/@me/1566486495303434350/1586496305587294289"
+    },
     {
       "id": "discord-1586487331387346995",
       "source": "discord",
