@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T20:47:29.248Z",
+  "updatedAt": "2026-12-26T20:54:33.863Z",
   "updates": [
+    {
+      "id": "discord-1586487331387346995",
+      "source": "discord",
+      "sourceId": "1586487331387346995",
+      "title": "Wir sind endlich verbunden",
+      "category": "Wartung",
+      "excerpt": "",
+      "content": "Ich kann nicht mehr",
+      "publishedAt": "2026-12-26T20:54:15.312000+00:00",
+      "image": "assets/img/news/discord-1586487331387346995-1586487330938687652.png",
+      "url": "https://discord.com/channels/@me/1566486495303434350/1586487331387346995"
+    },
     {
       "id": "discord-1586485273091506298",
       "source": "discord",
