@@ -8,7 +8,9 @@ const categories = ['Ankündigung','Update','Info','Changelog','Wartung'];
 // v1/v2 were embed messages. They stay importable; new posts use components v3.
 const discordNewsMarker = 'VeloCity News · v1';
 const discordNewsMarkerUrl = 'https://microminer.github.io/VeloCity/neuigkeiten.html#discord-news-v2';
-const discordNewsV3Url = 'https://microminer.github.io/VeloCity/neuigkeiten.html#discord-news-v3';
+const discordNewsV3Url = 'https://velocity.corepointgroup.net/neuigkeiten.html#discord-news-v3';
+// Posts published before the move to the new domain still carry this link.
+const discordNewsV3OldUrl = 'https://microminer.github.io/VeloCity/neuigkeiten.html#discord-news-v3';
 const discordNewsFooter = 'VeloCity · Neuigkeiten & Changelog';
 const discordComponentsV2 = 1 << 15;
 const discordNewsImageLimit = 8 * 1024 * 1024;
@@ -77,7 +79,7 @@ function parseComponentsDiscordNews(message) {
   (function visit(items){for(const item of items||[]){if(Number.isInteger(item?.id))found.set(item.id,item);if(item?.components)visit(item.components);}})(message.components);
   const get=(key,type)=>found.get(discordNewsIds[key])?.type===type?found.get(discordNewsIds[key]):null;
   const header=get('header',10),title=get('title',10),content=get('content',10),footer=get('footer',10);
-  if(!header||!title||!content||!footer||!footer.content.startsWith('-# '+discordNewsFooter)||!footer.content.includes(discordNewsV3Url))return null;
+  if(!header||!title||!content||!footer||!footer.content.startsWith('-# '+discordNewsFooter)||![discordNewsV3Url,discordNewsV3OldUrl].some(url=>footer.content.includes(url)))return null;
   const category=/^-# \S+ VeloCity · (.+)$/.exec(header.content)?.[1];
   if(!title.content.startsWith('# '))return null;
   const data=validateDiscordNews({title:title.content.slice(2),category,content:content.content});

@@ -112,7 +112,7 @@ if (process.env.NEWS_API_URL) {
     for(const message of messages)if(message.type===0){
       const structured=await structuredPost(message);
       if(structured?.failed)continue;
-      await bridge.message({...message,guild_id:info.guild_id,channel_id:channel},structured?{image:structured.image?new URL(structured.image,process.env.NEWS_PUBLIC_BASE_URL||'https://microminer.github.io/VeloCity/').href:null}:{});
+      await bridge.message({...message,guild_id:info.guild_id,channel_id:channel},structured?{image:structured.image?new URL(structured.image,process.env.NEWS_PUBLIC_BASE_URL||'https://velocity.corepointgroup.net/').href:null}:{});
     }
     await bridge.heartbeat(true);
     console.log('Authenticated news synchronization completed.');
