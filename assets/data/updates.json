@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T10:21:57.451Z",
+  "updatedAt": "2026-12-26T20:24:46.562Z",
   "updates": [
+    {
+      "id": "discord-1586479477813411842",
+      "source": "discord",
+      "sourceId": "1586479477813411842",
+      "title": "Wir sind verbunden",
+      "category": "Wartung",
+      "excerpt": "",
+      "content": "Das ist ein Test",
+      "publishedAt": "2026-12-26T20:23:02.874000+00:00",
+      "image": "assets/img/news/discord-1586479477813411842-1586479477381144717.png",
+      "url": "https://discord.com/channels/@me/1566486495303434350/1586479477813411842"
+    },
     {
       "id": "discord-1585523819496480918",
       "source": "discord",
