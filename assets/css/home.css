@@ -175,7 +175,7 @@
 .home-page .home-corepoint-eyebrow { margin: 0; color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .home-page .home-corepoint-name { margin: 2px 0 0; font-size: clamp(1.7rem, 2.2vw, 2.3rem); font-weight: 850; line-height: 1.1; letter-spacing: -0.01em; color: var(--text-primary); }
 .home-page .home-corepoint-name span { background: linear-gradient(90deg, #4f8dff, #a64dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.home-page .home-corepoint-tag { margin: 4px 0 0; color: #b8c0f5; font-size: 0.78rem; letter-spacing: 0.32em; text-transform: uppercase; }
+.home-page .home-corepoint-name small { margin-left: 4px; color: var(--text-secondary); font-size: 0.42em; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
 .home-page .home-corepoint-text { margin: 0; max-width: 560px; color: var(--text-secondary); font-size: 1rem; line-height: 1.55; }
 @media (max-width: 1000px) {
   .home-page .home-corepoint { grid-template-columns: auto minmax(0, 1fr); gap: 16px 22px; }
@@ -185,7 +185,6 @@
 @media (max-width: 600px) {
   .home-page .home-corepoint { margin-top: 16px; padding: 20px; }
   .home-page .home-corepoint-logo { width: 64px; height: 64px; border-radius: 14px; }
-  .home-page .home-corepoint-tag { letter-spacing: 0.22em; }
 }
 /* Economy card on desktop: short feature list, left-aligned action and the
    same pixel skyline as the neighbouring cards. Tablet and phone unchanged. */
