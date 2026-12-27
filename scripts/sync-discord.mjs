@@ -4,6 +4,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createNewsBridge } from "./discord-news-client.mjs";
 import { parseStructuredDiscordNews } from '../shared/discord-news.mjs';
 import { cacheDiscordNewsImage, cacheDiscordAttachment } from './discord-news-images.mjs';
+import { applyOverlay, loadOverlay } from './news-overlay.mjs';
 
 const token = process.env.DISCORD_BOT_TOKEN;
 const channel = process.env.DISCORD_CHANNEL_ID;
@@ -126,8 +127,10 @@ for(const message of messages){const post=await structuredPost(message)||convert
 const keptFailed = original.updates.filter(x => failedIds.has(x.id));
 const other = original.updates.filter(x => x.source !== "discord");
 const oldDiscord = original.updates.filter(x => x.source === "discord" && !fetchedIds.has(String(x.sourceId)));
-const merged = [...new Map([...other, ...oldDiscord, ...keptFailed, ...incoming].map(post=>[post.id,post])).values()]
+const synced = [...new Map([...other, ...oldDiscord, ...keptFailed, ...incoming].map(post=>[post.id,post])).values()]
   .sort((a,b) => Date.parse(b.publishedAt ?? 0) - Date.parse(a.publishedAt ?? 0));
+const overlay = await loadOverlay();
+const merged = overlay ? applyOverlay(synced, overlay) : synced;
 const oldComparable = JSON.stringify(original.updates);
 const newComparable = JSON.stringify(merged);
 if (oldComparable === newComparable) {
