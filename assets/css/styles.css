@@ -2089,7 +2089,9 @@ select:focus-visible {
 
 /* Footer: VeloCity is a product of the CorePoint team (text only; the logo
    is shown on the home page). */
-.product-name { font-weight: 650; background: linear-gradient(90deg, #4f8dff, #a64dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.product-name { color: var(--text-primary); font-weight: 800; }
+.product-name span { background: linear-gradient(90deg, #4f8dff, #a64dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.product-name small { margin-left: 2px; color: var(--text-secondary); font-size: 0.72em; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
 
 /* Smartphones: the layout switch has no effect below 721px, and the swap
    button is wider and flatter, matching the desktop proportions. */
