@@ -1,0 +1,25 @@
+/* Team-Seite: zwei lange Karten, Farben aus styles.css */
+.team-main{max-width:1060px;width:100%;margin:28px auto 20px;text-align:center}
+.team-eyebrow{margin:0;color:var(--accent-gold);letter-spacing:.22em;font-weight:800;text-transform:uppercase}
+.team-main h1{margin:8px 0;font-size:clamp(2rem,6vw,3rem)}
+.team-main h1 span{color:var(--accent-gold)}
+.team-intro{margin:0 0 30px;color:var(--text-secondary)}
+.team-cards{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.team-member{--tc:var(--accent-gold);border:1px solid #355574;border-top:4px solid var(--tc);border-radius:22px;background:#08192e;padding:34px 36px}
+.team-member-blue{--tc:#4fb4ff}
+.team-member>img{width:190px;height:190px;border-radius:36px;object-fit:cover}
+.team-member h2{margin:20px 0 4px;font-size:clamp(1.5rem,5vw,2rem);overflow-wrap:anywhere}
+.team-role{margin:0;color:var(--tc);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem}
+.team-member hr{border:0;border-top:1px solid #2a4563;margin:22px 0}
+.team-member h3{margin:0 0 8px;font-size:1.35rem}
+.team-desc{margin:0;min-height:5em;color:var(--text-secondary);line-height:1.6}
+.team-label{margin:22px 0 8px;text-align:left;color:var(--text-secondary);letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;font-weight:800}
+.team-tasks{list-style:none;margin:0;padding:0;text-align:left}
+.team-tasks li{background:#102742;border-radius:12px;border-left:3px solid var(--tc);padding:12px 16px 12px 20px;margin-bottom:8px}
+.team-tasks b{display:block}
+.team-tasks span{color:var(--text-secondary);font-size:.9rem}
+.team-facts{margin:0}
+.team-facts div{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid #2a4563}
+.team-facts dt{color:var(--text-secondary)}
+.team-facts dd{margin:0;font-weight:700;text-align:right}
+@media (max-width:720px){.team-cards{grid-template-columns:1fr}.team-member{padding:26px 20px}.team-desc{min-height:0}}
