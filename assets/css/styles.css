@@ -2137,3 +2137,7 @@ select:focus-visible {
   .conversion-result-content .flex { flex-wrap: nowrap; justify-content: center; gap: 6px; }
   .conversion-result-content .btn { padding: 9px 10px; font-size: 0.85rem; white-space: nowrap; }
 }
+
+/* CorePoint-Schriftzug als Link */
+.foot a.product-link, .site-page .foot a.product-link { text-decoration: none; }
+.product-link:hover .product-name { filter: brightness(1.2); }
